@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Lex's Study Options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one narrow reading column; profile bars, then one block per course with the same four facts, then a tickable to-do list */
+:root{
+  --bg:#f5f6f4; --surface:#ffffff; --fg:#1d2621; --muted:#5d6a63; --line:#d9dfdb;
+  --accent:#2f6f5e; --accent-soft:#e0eee9; --ochre:#b7791f; --ochre-soft:#f6ead3;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#131917; --surface:#1b2320; --fg:#e7ece9; --muted:#9db0a6; --line:#2e3a35;
+  --accent:#6cc2a6; --accent-soft:#1f3a32; --ochre:#e3aa52; --ochre-soft:#3a2f1c; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.wrap{max-width:640px;margin:0 auto;padding-block:28px 72px;display:grid;gap:28px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:2.1rem;font-weight:700}
+h2{font-size:1.45rem;font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+section{display:grid;gap:14px}
+.muted{color:var(--muted)}
+.small{font-size:.875rem}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px}
+.rrow{display:grid;grid-template-columns:104px 1fr 32px;gap:10px;align-items:center;font-size:.9rem}
+.track{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.track>i{display:block;height:100%;background:var(--accent)}
+.num{font-variant-numeric:tabular-nums;text-align:right;color:var(--muted)}
+ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.course{display:grid;gap:10px;padding-block:18px;border-top:1px solid var(--line)}
+.course:first-of-type{border-top:0;padding-top:0}
+.chead{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.pct{font-family:var(--display);font-weight:700;font-size:1.2rem;font-variant-numeric:tabular-nums;color:var(--accent);white-space:nowrap}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.9rem}
+dt{color:var(--muted)}
+dd{margin:0}
+.note{background:var(--ochre-soft);border-radius:10px;padding:12px 14px;font-size:.92rem}
+.note b{color:var(--ochre)}
+.todo{list-style:none;padding:0;gap:0}
+.todo li{border-top:1px solid var(--line)}
+.todo li:first-child{border-top:0}
+.todo label{display:grid;grid-template-columns:24px 1fr;gap:12px;padding-block:12px;cursor:pointer;align-items:start}
+.todo input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--accent)}
+.todo input:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.todo input:checked + span{color:var(--muted);text-decoration:line-through}
+.when{display:block;font-size:.78rem;font-weight:600;color:var(--accent);letter-spacing:.03em;text-decoration:none}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header style="display:grid;gap:12px">
+  <p class="eyebrow">University of Pretoria, first year 2028</p>
+  <h1>Lex, here is what your answers say</h1>
+  <p>You did the questionnaire on 6 December. This page explains your results and lays out the courses that fit, what each one needs and what to do next. It is a starting point for thinking, not a decision. You know yourself better than 42 questions do.</p>
+</header>
+
+<section>
+  <h2>Your interest profile</h2>
+  <div class="card">
+    <div class="rrow"><span>Helping</span><div class="track"><i style="width:70%"></i></div><span class="num">70</span></div>
+    <div class="rrow"><span>Leading</span><div class="track"><i style="width:50%"></i></div><span class="num">50</span></div>
+    <div class="rrow"><span>Investigating</span><div class="track"><i style="width:45%"></i></div><span class="num">45</span></div>
+    <div class="rrow"><span>Organising</span><div class="track"><i style="width:45%"></i></div><span class="num">45</span></div>
+    <div class="rrow"><span>Creative</span><div class="track"><i style="width:35%"></i></div><span class="num">35</span></div>
+    <div class="rrow"><span>Hands-on</span><div class="track"><i style="width:10%"></i></div><span class="num">10</span></div>
+    <p class="muted small">Scores out of 100, from the 30 activities you rated.</p>
+  </div>
+  <p><b>You are a people person first.</b> Helping came out well ahead of everything else. Your highest ratings were for helping a friend through a personal problem and for leading a group. You also liked reading about how the brain and body work, science practicals, and working with people in hospitals or care settings.</p>
+  <p><b>You are not a hands-on or outdoors person.</b> Fixing things, field trips, drawing and solving Maths or Physics problems all got your lowest rating.</p>
+  <p><b>How you like to work:</b></p>
+  <ul>
+    <li>You would rather help people by talking with them than by doing practical activities with them.</li>
+    <li>You are fine with blood, with pressure and with hearing hard stories.</li>
+    <li>You are willing to study six years or more.</li>
+    <li>You want a good salary <i>and</i> regular hours. Few careers give both early on, so it is worth deciding which matters more.</li>
+    <li>You enjoy Life Sciences. You do not enjoy Maths and Physical Sciences.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>The courses that fit</h2>
+  <p class="muted">The percentage is how well the course matched your answers. The top ones are close together, so read it as a direction, not a ranking. Entry numbers are UP's rules for 2027 entry; the 2028 rules come out early next year.</p>
+
+  <div class="card">
+    <div class="course">
+      <div class="chead"><h3>Speech-Language Pathology or Audiology</h3><span class="pct">65%</span></div>
+      <p>Speech-language therapists help children and adults with speech, language, voice, reading and swallowing problems. Audiologists test and treat hearing and balance. Mostly one-to-one work, more talking than hands-on, in schools, hospitals and private practice.</p>
+      <dl>
+        <dt>You need</dt><dd>English 60%, Maths 50%, APS 32. No Physical Sciences.</dd>
+        <dt>Places</dt><dd>50 in each course</dd>
+        <dt>How long</dt><dd>4 years, then 1 year community service</dd>
+        <dt>Good to know</dt><dd>The two courses share the same first year. UP considers it as a first or second choice.</dd>
+      </dl>
+    </div>
+
+    <div class="course">
+      <div class="chead"><h3>Psychology</h3><span class="pct">65%</span></div>
+      <p>The closest match to how you like to help: by listening and talking. Easy to get into, but the road to becoming a registered psychologist is long and narrow.</p>
+      <dl>
+        <dt>You need</dt><dd>BA route: English 60%, APS 30, no Maths. BSc route (with Physiology and Genetics): English, Maths and Physical Sciences 60%, APS 32.</dd>
+        <dt>Places</dt><dd>Many more than the health courses; UP does not publish a number</dd>
+        <dt>How long</dt><dd>3 years, then honours (1 year), master's (2 years) and a 1-year internship</dd>
+        <dt>Good to know</dt><dd>Honours needs 70%+ in Psychology, and the master's takes only a handful of students a year. Many Psychology graduates end up in HR, research or counselling instead.</dd>
+      </dl>
+    </div>
+
+    <div class="course">
+      <div class="chead"><h3>Medicine</h3><span class="pct">55%</span></div>
+      <p>Your temperament suits it: you are comfortable with blood, pressure and long study. It pays best, but the hours are the hardest of all, especially in the first years after qualifying.</p>
+      <dl>
+        <dt>You need</dt><dd>English 60%, Maths 70%, Physical Sciences 60%, APS 35. In practice, much higher.</dd>
+        <dt>Places</dt><dd>About 66 open places for learners from schools like yours</dd>
+        <dt>How long</dt><dd>6 years, then 2 years internship and 1 year community service</dd>
+        <dt>Good to know</dt><dd>UP ranks applicants on Grade 11 percentages only. No interview and no test.</dd>
+      </dl>
+    </div>
+
+    <div class="course">
+      <div class="chead"><h3>Occupational Therapy</h3><span class="pct">53%</span></div>
+      <p>OTs help people manage daily life after injury, illness or disability, mostly through activities and hands-on therapy. It scored lower because you prefer talking to practical work, and that is most of what an OT does.</p>
+      <dl>
+        <dt>You need</dt><dd>English, Maths and Physical Sciences 50%, APS 30</dd>
+        <dt>Places</dt><dd>32 for school leavers</dd>
+        <dt>How long</dt><dd>4 years, then 1 year community service</dd>
+        <dt>Good to know</dt><dd>UP mostly considers OT only if it is your first choice.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <p class="muted small">Also high on your list: Social Work (65%) and Dietetics (62%). Physiotherapy came in at 50%, for the same hands-on reason as OT.</p>
+</section>
+
+<section>
+  <h2>The Maths question</h2>
+  <div class="note"><b>Be honest with yourself here.</b> You rated enjoying Maths and Physical Sciences 1 out of 5. Medicine needs 70% for Maths just to apply, and the first year includes chemistry and physics. That does not rule it out. Plenty of doctors disliked Maths. But your Grade 11 Maths and Physical Sciences marks will decide whether Medicine is realistic, so look at them first.</div>
+  <p>If the marks are there and you still want it, Medicine as first choice with Speech-Language Pathology as second choice keeps both open, because UP considers both.</p>
+</section>
+
+<section>
+  <h2>What to do next</h2>
+  <div class="card">
+    <ul class="todo">
+      <li><label><input type="checkbox" id="t1"><span><span class="when">When your report comes</span>Check your final Grade 11 marks against the "You need" lines above. These are the marks UP uses.</span></label></li>
+      <li><label><input type="checkbox" id="t2"><span><span class="when">December and January holidays</span>Spend a day each with a speech therapist or audiologist, a psychologist and an OT. Ask what a normal week looks like and what they wish they had known.</span></label></li>
+      <li><label><input type="checkbox" id="t3"><span><span class="when">If Medicine is still on the list</span>Spend a day with a doctor too, ideally in a hospital and not only a private practice.</span></label></li>
+      <li><label><input type="checkbox" id="t4"><span><span class="when">By March 2027</span>Choose your first and second choice. Decide which matters more to you: salary or regular hours.</span></label></li>
+      <li><label><input type="checkbox" id="t5"><span><span class="when">About 1 April 2027</span>Apply to UP in the first week it opens. Applications probably close 30 June.</span></label></li>
+      <li><label><input type="checkbox" id="t6"><span><span class="when">Matric year</span>Keep your marks up. A provisional place can fall away if your final marks drop too far below Grade 11.</span></label></li>
+    </ul>
+  </div>
+  <p class="muted small">Ticks are saved on this phone only.</p>
+</section>
+
+</div>
+<script>
+(function(){
+  var KEY = "lex-todo";
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+  document.querySelectorAll(".todo input").forEach(function(box){
+    box.checked = !!state[box.id];
+    box.addEventListener("change", function(){
+      state[box.id] = box.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    });
+  });
+})();
+</script>
+</body>
+</html>
