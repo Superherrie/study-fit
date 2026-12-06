@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>What Should I Study?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one narrow column, one step per screen, sticky progress strip; results as a ranked list with fit bars */
+:root{
+  --bg:#f5f6f4; --surface:#ffffff; --fg:#1d2621; --muted:#5d6a63; --line:#d9dfdb;
+  --accent:#2f6f5e; --accent-soft:#e0eee9; --ochre:#b7791f; --ochre-soft:#f6ead3; --warn:#9a4b16;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131917; --surface:#1b2320; --fg:#e7ece9; --muted:#9db0a6; --line:#2e3a35;
+  --accent:#6cc2a6; --accent-soft:#1f3a32; --ochre:#e3aa52; --ochre-soft:#3a2f1c; --warn:#f0a070; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131917; --surface:#1b2320; --fg:#e7ece9; --muted:#9db0a6; --line:#2e3a35;
+  --accent:#6cc2a6; --accent-soft:#1f3a32; --ochre:#e3aa52; --ochre-soft:#3a2f1c; --warn:#f0a070; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--bg)}
+.wrap{max-width:640px;margin:0 auto;padding-block:20px 64px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:2rem;font-weight:700}
+h2{font-size:1.4rem;font-weight:700}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:.875rem}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.progress{position:sticky;top:env(safe-area-inset-top, 0px);background:var(--bg);padding-block:10px;z-index:5}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.step{display:grid;gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px}
+.q{display:grid;gap:10px;padding-block:14px;border-top:1px solid var(--line)}
+.q:first-child{border-top:0;padding-top:0}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.scale button{font:inherit;font-weight:600;padding:10px 0;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.scale button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.scale button:focus-visible,.btn:focus-visible,.chip:focus-visible,input:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.ends{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.9rem;padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--fg);font-weight:600}
+label.field{display:grid;gap:6px;font-weight:500}
+input[type=text]{font:inherit;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);width:100%}
+.nav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.btn{font:inherit;font-weight:600;padding:12px 18px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:var(--surface);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.note{font-size:.875rem;color:var(--warn)}
+.code{display:flex;gap:8px}
+.code span{font-family:var(--display);font-weight:700;font-size:1.6rem;width:48px;height:48px;display:grid;place-items:center;border-radius:10px;background:var(--accent-soft);color:var(--accent)}
+.riasec{display:grid;gap:8px}
+.rrow{display:grid;grid-template-columns:128px 1fr 36px;gap:10px;align-items:center;font-size:.9rem}
+.track{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.track>i{display:block;height:100%;background:var(--accent)}
+.num{font-variant-numeric:tabular-nums;text-align:right;color:var(--muted)}
+.course{display:grid;gap:8px;padding-block:14px;border-top:1px solid var(--line)}
+.course:first-child{border-top:0}
+.chead{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.pct{font-family:var(--display);font-weight:700;font-size:1.3rem;font-variant-numeric:tabular-nums;color:var(--accent)}
+.tag{font-size:.7rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:var(--ochre-soft);color:var(--ochre);margin-left:6px;vertical-align:middle}
+ul.reasons{margin:0;padding-left:18px;display:grid;gap:4px;font-size:.9rem}
+li.flag{color:var(--warn)}
+textarea{width:100%;min-height:120px;font:inherit;font-size:.8rem;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:10px}
+@media (prefers-reduced-motion: reduce){.bar>i{transition:none}}
+@media (max-width:420px){.rrow{grid-template-columns:96px 1fr 32px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="progress" aria-hidden="true"><div class="bar"><i id="pbar"></i></div></div>
+  <main id="app"></main>
+</div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+"use strict";
+
+/* ---------- Content ---------- */
+const TYPES = {
+  R:{name:"Hands-on", desc:"practical, physical, outdoors, tools and equipment"},
+  I:{name:"Investigating", desc:"science, evidence, solving puzzles, understanding why"},
+  A:{name:"Creative", desc:"making, designing, new ideas, less structure"},
+  S:{name:"Helping", desc:"caring for, teaching and supporting people"},
+  E:{name:"Leading", desc:"persuading, organising, running things"},
+  C:{name:"Organising", desc:"accuracy, procedures, records and detail"}
+};
+
+const ACTIVITIES = [
+  ["R","Work outdoors in any weather, in the veld, on a farm or at a mine site"],
+  ["I","Work out why something happened by looking at the evidence"],
+  ["A","Make something creative: art, music, writing or design"],
+  ["S","Help a friend work through a personal problem"],
+  ["E","Lead a group project and make the final calls"],
+  ["C","Keep careful, accurate notes or records"],
+  ["R","Fix, build or put things together with your hands"],
+  ["I","Do a science practical and work through the results"],
+  ["A","Come up with a new, unusual way to do an everyday task"],
+  ["S","Teach or coach younger children"],
+  ["E","Convince people to back your idea"],
+  ["C","Follow a detailed procedure step by step"],
+  ["R","Use instruments to measure and test things"],
+  ["I","Read about how the brain or the human body works"],
+  ["A","Plan a game or craft activity that helps someone learn a skill"],
+  ["S","Spend a day helping someone with a disability manage everyday tasks"],
+  ["E","Start a small business or sell something"],
+  ["C","Organise information in a spreadsheet"],
+  ["R","Go on a week-long field trip, camping and collecting samples"],
+  ["I","Solve a tricky Maths or Physical Sciences problem"],
+  ["A","Express ideas through drawing, photos or performance"],
+  ["S","Listen to people's stories and understand how they feel"],
+  ["E","Organise an event from start to finish"],
+  ["C","Check work carefully for mistakes"],
+  ["R","Learn a practical skill, like making a hand splint or reading a geological map"],
+  ["I","Study rocks, fossils or how mountains formed"],
+  ["A","Work where there is no fixed way of doing things"],
+  ["S","Volunteer at a hospital, old-age home or care centre"],
+  ["E","Negotiate a deal or settle an argument between people"],
+  ["C","Work somewhere with clear rules and structure"]
+];
+
+const FACTORS = [
+  ["field","I'd be happy to spend weeks at a remote mine or exploration camp."],
+  ["blood","I'm comfortable around blood, injuries and very sick people."],
+  ["long","I'm willing to study six or more years before I'm fully qualified."],
+  ["pressure","I stay calm under pressure, like in an emergency or after little sleep."],
+  ["emotional","I can hear about people's trauma and sad stories without taking it home."],
+  ["oneone","I'd like to work with the same patients or clients over weeks and see them improve."],
+  ["practical","I'd rather help people by doing practical activities with them than by talking."],
+  ["maths","I enjoy Maths and Physical Sciences."],
+  ["bio","I enjoy Life Sciences."],
+  ["research","I'd enjoy research: reading studies, collecting data, writing reports."],
+  ["pay","A high salary is very important to me."],
+  ["hours","Regular hours and family time matter more to me than top pay."]
+];
+
+/* r = RIASEC weights; f = factor weights (+ helps, - counts against); flags = message shown if a strongly weighted factor scores low */
+const COURSES = [
+  {id:"geo", name:"Geology", sub:"BSc Geology, Faculty of Natural and Agricultural Sciences",
+   r:{I:.45,R:.35,C:.1,A:.1}, f:{field:1,maths:.8,research:.6,bio:.1},
+   flags:{field:"Geology usually means fieldwork and, early in a career, time at mines or exploration sites far from home.",
+          maths:"Geology needs Maths and Physical Sciences (chemistry and physics) in first year."}},
+  {id:"eeg", name:"Engineering and Environmental Geology", sub:"BSc, Faculty of Natural and Agricultural Sciences",
+   r:{I:.4,R:.35,C:.25}, f:{maths:1,field:.6,research:.5},
+   flags:{maths:"This degree leans hardest on Maths and Physics of the geology options."}},
+  {id:"env", name:"Environmental Sciences", sub:"BSc, Faculty of Natural and Agricultural Sciences",
+   r:{I:.4,R:.3,C:.15,S:.15}, f:{bio:.7,research:.7,field:.4,maths:.3}, flags:{}},
+  {id:"ot", name:"Occupational Therapy", sub:"BOccTher, Faculty of Health Sciences",
+   r:{S:.45,R:.25,A:.2,I:.1}, f:{oneone:1,practical:.9,emotional:.5,bio:.5,blood:.2,hours:.3},
+   flags:{oneone:"OT is built on working with the same people over many sessions.",
+          practical:"OT helps people through activities and hands-on therapy, not mainly talking."}},
+  {id:"physio", name:"Physiotherapy", sub:"BPhysio, Faculty of Health Sciences",
+   r:{S:.4,R:.35,I:.25}, f:{oneone:.8,practical:.8,bio:.8,blood:.3},
+   flags:{bio:"Physiotherapy is heavy on anatomy and physiology."}},
+  {id:"slp", name:"Speech-Language Pathology or Audiology", sub:"Faculty of Humanities",
+   r:{S:.45,I:.35,A:.1,C:.1}, f:{oneone:.8,research:.4,bio:.4,hours:.3}, flags:{}},
+  {id:"psy", name:"Psychology", sub:"BA, BSocSci or BSc with Psychology as a major",
+   r:{S:.45,I:.4,A:.1,E:.05}, f:{emotional:1,research:.7,long:.6,practical:-.5},
+   flags:{emotional:"Psychologists hear difficult stories every day.",
+          long:"To work as a registered psychologist you need honours and a master's, and the master's places are very limited.",
+          research:"Psychology degrees include a lot of research methods and statistics."}},
+  {id:"sw", name:"Social Work", sub:"BSW, Faculty of Humanities",
+   r:{S:.6,E:.2,C:.1,A:.1}, f:{emotional:1,oneone:.4,pay:-.4},
+   flags:{emotional:"Social work deals with families in very hard circumstances."}},
+  {id:"diet", name:"Dietetics", sub:"BDietetics, Faculty of Health Sciences",
+   r:{I:.35,S:.35,C:.3}, f:{bio:.9,oneone:.5,maths:.3,hours:.3}, flags:{}},
+  {id:"med", name:"Medicine", sub:"MBChB, Faculty of Health Sciences",
+   r:{I:.45,S:.35,R:.2}, f:{blood:1,long:1,pressure:1,bio:.8,maths:.5,pay:.3,hours:-.5},
+   flags:{blood:"Medicine means blood, injury and very ill patients from early in the degree.",
+          long:"Medicine is 6 years, then 2 years internship and 1 year community service.",
+          pressure:"Doctors work long calls and make decisions under pressure, often tired."}}
+];
+
+/* ---------- State ---------- */
+const S = { step:0, name:"", other:"", considering:[], act:{}, fac:{} };
+const STEPS = ["intro","about","activities","factors","results"];
+const app = document.getElementById("app");
+const pbar = document.getElementById("pbar");
+
+function el(tag, attrs, ...kids){
+  const n = document.createElement(tag);
+  if (attrs) for (const k in attrs){
+    if (k === "class") n.className = attrs[k];
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), attrs[k]);
+    else if (attrs[k] !== false && attrs[k] != null) n.setAttribute(k, attrs[k]);
+  }
+  for (const k of kids.flat()){ if (k == null) continue; n.append(typeof k === "string" ? document.createTextNode(k) : k); }
+  return n;
+}
+
+function go(i){ S.step = i; render(); window.scrollTo({top:0}); }
+function who(){ return S.name.trim() || "Someone"; }
+
+function scaleQ(id, text, store, lowWord, highWord){
+  const q = el("div",{class:"q"});
+  q.append(el("p",{id:"t-"+id}, text));
+  const sc = el("div",{class:"scale", role:"group", "aria-labelledby":"t-"+id});
+  for (let v=1; v<=5; v++){
+    sc.append(el("button",{type:"button", id:id+"-"+v, "aria-pressed": String(store[id]===v),
+      "aria-label": v+" of 5",
+      onclick:()=>{ store[id]=v; [...sc.children].forEach((b,j)=>b.setAttribute("aria-pressed", String(j+1===v))); updateNav(); }}, String(v)));
+  }
+  q.append(sc, el("div",{class:"ends"}, el("span",null,lowWord), el("span",null,highWord)));
+  return q;
+}
+
+let navNext = null, navCheck = null;
+function updateNav(){ if (navNext && navCheck){ const ok = navCheck(); navNext.disabled = !ok.ok; const n = document.getElementById("navnote"); if (n) n.textContent = ok.msg || ""; } }
+
+function nav(back, nextLabel, check){
+  const row = el("div",{class:"nav"});
+  row.append(back ? el("button",{class:"btn ghost", type:"button", onclick:()=>go(S.step-1)}, "Back") : el("span"));
+  navNext = el("button",{class:"btn", type:"button", onclick:()=>{ if (!check || check().ok) go(S.step+1); }}, nextLabel);
+  navCheck = check || null;
+  row.append(navNext);
+  const wrap = el("div",{class:"step"}, row, el("p",{class:"note", id:"navnote", "aria-live":"polite"}));
+  setTimeout(updateNav,0);
+  return wrap;
+}
+
+/* ---------- Steps ---------- */
+function intro(){
+  return el("section",{class:"step"},
+    el("p",{class:"eyebrow"},"University of Pretoria, first year 2028"),
+    el("h1",null,"What should I study?"),
+    el("p",null,"About 10 minutes. You rate 30 activities by how much you'd enjoy them, then 12 statements about how you like to work. At the end you get your interest profile and how well 10 UP degrees match it, including Geology, Occupational Therapy, Psychology and Medicine."),
+    el("div",{class:"card"},
+      el("h3",null,"Before you start"),
+      el("ul",{class:"reasons"},
+        el("li",null,"There are no right answers. Rate what you would actually enjoy, not what sounds impressive."),
+        el("li",null,"Don't worry about marks or money for now. Those come later."),
+        el("li",null,"This is a starting point for a conversation, not a test result. A proper career assessment (for example at UP's Student Counselling Unit) goes much deeper."))),
+    nav(false,"Start"));
+}
+
+function about(){
+  const nameChips = el("label",{class:"field"},"Your first name",
+    el("input",{type:"text", id:"firstname", maxlength:"40", autocomplete:"given-name", value:S.name, oninput:(e)=>{ S.name=e.target.value; updateNav(); }}));
+  const other = null;
+
+  const cons = el("div",{class:"chips", role:"group", "aria-label":"Courses you're considering"});
+  COURSES.forEach(c => cons.append(el("button",{type:"button", class:"chip", id:"c-"+c.id, "aria-pressed":String(S.considering.includes(c.id)),
+    onclick:(e)=>{ const i=S.considering.indexOf(c.id); if(i>=0) S.considering.splice(i,1); else S.considering.push(c.id); e.currentTarget.setAttribute("aria-pressed", String(i<0)); }}, c.name)));
+
+  return el("section",{class:"step"},
+    el("p",{class:"eyebrow"},"Step 1 of 3"),
+    el("h2",null,"About you"),
+    el("div",{class:"card"}, el("h3",null,"Who is filling this in?"), nameChips, other),
+    el("div",{class:"card"}, el("h3",null,"Which courses are you thinking about now?"),
+      el("p",{class:"muted small"},"Pick any. Your results will show how these compare with the rest."), cons),
+    nav(true,"Next",()=> S.name.trim() ? {ok:true} : {ok:false,msg:"Type your name to carry on."}));
+}
+
+function activities(){
+  const card = el("div",{class:"card"});
+  ACTIVITIES.forEach((a,i)=> card.append(scaleQ("a"+i, a[1], S.act, "Not for me", "Love it")));
+  return el("section",{class:"step"},
+    el("p",{class:"eyebrow"},"Step 2 of 3"),
+    el("h2",null,"How much would you enjoy this?"),
+    el("p",{class:"muted"},"1 means you'd hate it, 5 means you'd love it. Go with your first reaction."),
+    card,
+    nav(true,"Next",()=>{ const left = ACTIVITIES.length - Object.keys(S.act).length; return left ? {ok:false,msg:left+" still to answer."} : {ok:true}; }));
+}
+
+function factors(){
+  const card = el("div",{class:"card"});
+  FACTORS.forEach(f=> card.append(scaleQ("f-"+f[0], f[1], S.fac, "Not true", "Very true")));
+  return el("section",{class:"step"},
+    el("p",{class:"eyebrow"},"Step 3 of 3"),
+    el("h2",null,"How you like to work"),
+    el("p",{class:"muted"},"1 means not true for you at all, 5 means very true."),
+    card,
+    nav(true,"See my results",()=>{ const left = FACTORS.length - Object.keys(S.fac).length; return left ? {ok:false,msg:left+" still to answer."} : {ok:true}; }));
+}
+
+/* ---------- Scoring ---------- */
+function score(){
+  const sums={}, counts={};
+  Object.keys(TYPES).forEach(k=>{sums[k]=0;counts[k]=0;});
+  ACTIVITIES.forEach((a,i)=>{ sums[a[0]] += (S.act["a"+i]-1)/4; counts[a[0]]++; });
+  const r={}; Object.keys(TYPES).forEach(k=> r[k]=sums[k]/counts[k]);
+  const f={}; FACTORS.forEach(x=> f[x[0]] = (S.fac["f-"+x[0]]-1)/4);
+  const mean = Object.values(r).reduce((a,b)=>a+b,0)/6;
+
+  const ranked = COURSES.map(c=>{
+    let wsum=0, isum=0;
+    for (const k in c.r){ wsum+=c.r[k]; isum+=c.r[k]*r[k]; }
+    const interest = isum/wsum;
+    const relative = Math.max(-0.25, Math.min(0.25, interest - mean));
+    let fsum=0, fw=0;
+    for (const k in c.f){ fsum += c.f[k]*(f[k]-0.5); fw += Math.abs(c.f[k]); }
+    const fit = 0.5 + fsum/(fw||1);
+    const total = 0.5*interest + 0.2*(0.5+relative*2) + 0.3*fit;
+    const pct = Math.round(Math.max(0, Math.min(1, total))*100);
+
+    const reasons=[], flags=[];
+    const topTypes = Object.keys(c.r).sort((a,b)=>c.r[b]-c.r[a]).slice(0,2);
+    topTypes.forEach(k=>{ if (r[k]>=0.6) reasons.push("You scored high on "+TYPES[k].name.toLowerCase()+" ("+TYPES[k].desc+"), which this course needs."); });
+    for (const k in c.f){
+      if (c.f[k]>=0.6 && f[k]>=0.75) reasons.push("You agreed: "+FACTORS.find(x=>x[0]===k)[1].replace(/\.$/,"").toLowerCase()+".");
+      if (c.f[k]>=0.5 && f[k]<=0.25 && c.flags[k]) flags.push(c.flags[k]);
+      if (c.f[k]<0 && f[k]>=0.75 && k==="hours" && c.id==="med") flags.push("You value regular hours. Medicine has long calls, especially in the first years after qualifying.");
+      if (c.f[k]<0 && f[k]>=0.75 && k==="practical" && c.id==="psy") flags.push("You prefer helping through practical activities. Psychology is mostly talking; OT may suit that better.");
+    }
+    topTypes.forEach(k=>{ if (r[k]<=0.35) flags.push("You scored low on "+TYPES[k].name.toLowerCase()+", one of the main sides of this course."); });
+    return {id:c.id, name:c.name, sub:c.sub, pct, reasons:reasons.slice(0,3), flags:flags.slice(0,3)};
+  }).sort((a,b)=>b.pct-a.pct);
+
+  const code = Object.keys(r).sort((a,b)=>r[b]-r[a]).slice(0,3);
+  return {r, f, ranked, code};
+}
+
+function summaryText(res){
+  const lines = [];
+  lines.push("Study questionnaire results: "+who()+" ("+new Date().toLocaleDateString("en-ZA",{day:"numeric",month:"short",year:"numeric"})+")");
+  lines.push("Interest code: "+res.code.join("")+" ("+res.code.map(k=>TYPES[k].name).join(", ")+")");
+  lines.push("Interests: "+Object.keys(TYPES).map(k=>TYPES[k].name+" "+Math.round(res.r[k]*100)).join(", "));
+  lines.push("");
+  lines.push("Course fit:");
+  res.ranked.forEach((c,i)=> lines.push((i+1)+". "+c.name+" "+c.pct+"%"+(S.considering.includes(c.id)?" (considering)":"")));
+  lines.push("");
+  lines.push("Work-style answers (1-5): "+FACTORS.map(x=>x[0]+" "+S.fac["f-"+x[0]]).join(", "));
+  lines.push("Activities (1-5): "+ACTIVITIES.map((a,i)=>S.act["a"+i]).join(""));
+  return lines.join("\n");
+}
+
+let saved = false;
+async function save(res, statusEl){
+  if (saved) return;
+  try{
+    const cfg = window.STUDY_CONFIG;
+    if (!cfg || !cfg.url) throw 0;
+    const resp = await fetch(cfg.url + "/rest/v1/study_responses", {
+      method: "POST",
+      headers: { apikey: cfg.anonKey, Authorization: "Bearer " + cfg.anonKey, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({ name: who().slice(0,40), payload: {
+        considering: S.considering.slice(), code: res.code.join(""), interests: res.r, factors: S.fac, activities: S.act,
+        ranking: res.ranked.map(c=>({id:c.id, name:c.name, pct:c.pct})) } })
+    });
+    if (!resp.ok) throw 0;
+    saved = true;
+    statusEl.textContent = "Saved. Dad can see your results, so there is nothing more to do.";
+  }catch(e){
+    statusEl.textContent = "Couldn't save automatically. Tap Send on WhatsApp, or Copy results, and send them to Dad.";
+  }
+}
+
+function results(){
+  const res = score();
+  const sec = el("section",{class:"step"},
+    el("p",{class:"eyebrow"},"Results for "+who()),
+    el("h1",null,"Your interest profile"));
+
+  const codeRow = el("div",{class:"code", "aria-label":"Your three strongest interest areas"});
+  res.code.forEach(k=> codeRow.append(el("span",{title:TYPES[k].name}, k)));
+  const rc = el("div",{class:"riasec"});
+  Object.keys(TYPES).sort((a,b)=>res.r[b]-res.r[a]).forEach(k=>{
+    const t = el("div",{class:"track"}); const fill = el("i"); fill.style.width = Math.round(res.r[k]*100)+"%"; t.append(fill);
+    rc.append(el("div",{class:"rrow"}, el("span",null,TYPES[k].name), t, el("span",{class:"num"}, String(Math.round(res.r[k]*100)))));
+  });
+  sec.append(el("div",{class:"card"},
+    codeRow,
+    el("p",null,"Your strongest areas are "+res.code.slice(0,2).map(k=>TYPES[k].name.toLowerCase()+" ("+TYPES[k].desc+")").join(" and ")+"."),
+    rc,
+    el("p",{class:"muted small"},"Scores out of 100. Based on the Holland (RIASEC) interest model that most career tests use.")));
+
+  sec.append(el("h2",null,"How the courses match"));
+  const list = el("div",{class:"card"});
+  res.ranked.forEach(c=>{
+    const t = el("div",{class:"track"}); const fill = el("i"); fill.style.width = c.pct+"%"; t.append(fill);
+    const head = el("div",{class:"chead"},
+      el("h3",null, c.name, S.considering.includes(c.id) ? el("span",{class:"tag"},"Considering") : null),
+      el("span",{class:"pct"}, c.pct+"%"));
+    const ul = el("ul",{class:"reasons"});
+    c.reasons.forEach(x=> ul.append(el("li",null,x)));
+    c.flags.forEach(x=> ul.append(el("li",{class:"flag"},"Think about: "+x)));
+    list.append(el("div",{class:"course"}, head, el("p",{class:"muted small"}, c.sub), t, ul.children.length ? ul : null));
+  });
+  sec.append(list);
+
+  sec.append(el("div",{class:"card"},
+    el("h3",null,"What next"),
+    el("ul",{class:"reasons"},
+      el("li",null,"Talk through the top three and anything marked 'Think about' with Mom and Dad."),
+      el("li",null,"Spend a day job-shadowing someone in your top course, like a geologist, OT, psychologist or doctor."),
+      el("li",null,"Check the UP admission requirements for your top choices against your Grade 11 marks."))));
+
+  const status = el("p",{class:"muted small", "aria-live":"polite"},"Saving…");
+  const ta = el("textarea",{id:"summary", readonly:"readonly", "aria-label":"Your results as text"}); ta.value = summaryText(res);
+  const copyBtn = el("button",{class:"btn", type:"button", onclick:async()=>{
+    try{ await navigator.clipboard.writeText(ta.value); copyBtn.textContent="Copied"; }
+    catch(e){ ta.focus(); ta.select(); copyBtn.textContent="Selected, now copy"; }
+  }}, "Copy results");
+  copyBtn.className = "btn ghost";
+  sec.append(el("div",{class:"card"},
+    el("h3",null,"Your results go to Dad"), status,
+    el("div",{class:"nav"},
+      el("a",{class:"btn", id:"wa", target:"_blank", rel:"noopener", style:"text-decoration:none", href:"https://wa.me/?text="+encodeURIComponent(ta.value)}, "Send on WhatsApp"),
+      copyBtn), ta,
+    el("div",{class:"nav"},
+      el("button",{class:"btn ghost", type:"button", onclick:()=>go(S.step-1)}, "Change answers"),
+      el("button",{class:"btn ghost", type:"button", onclick:()=>{ Object.assign(S,{step:0,name:"",other:"",considering:[],act:{},fac:{}}); saved=false; render(); }}, "Start again for someone else"))));
+  save(res, status);
+  return sec;
+}
+
+function render(){
+  navNext = null; navCheck = null;
+  app.replaceChildren(({intro,about,activities,factors,results})[STEPS[S.step]]());
+  const answered = Object.keys(S.act).length + Object.keys(S.fac).length;
+  const pct = S.step===4 ? 100 : Math.round(((S.step>=1?5:0) + answered/(ACTIVITIES.length+FACTORS.length)*90));
+  pbar.style.width = pct+"%";
+}
+render();
+})();
+</script>
+
+</body>
+</html>
