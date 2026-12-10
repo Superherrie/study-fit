@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Carmen's Study Options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one narrow reading column; profile bars, then one block per course with the same four facts, then a tickable to-do list */
+:root{
+  --bg:#f5f6f4; --surface:#ffffff; --fg:#1d2621; --muted:#5d6a63; --line:#d9dfdb;
+  --accent:#2f6f5e; --accent-soft:#e0eee9; --ochre:#b7791f; --ochre-soft:#f6ead3;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#131917; --surface:#1b2320; --fg:#e7ece9; --muted:#9db0a6; --line:#2e3a35;
+  --accent:#6cc2a6; --accent-soft:#1f3a32; --ochre:#e3aa52; --ochre-soft:#3a2f1c; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.wrap{max-width:640px;margin:0 auto;padding-block:28px 72px;display:grid;gap:28px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:2.1rem;font-weight:700}
+h2{font-size:1.45rem;font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+section{display:grid;gap:14px}
+.muted{color:var(--muted)}
+.small{font-size:.875rem}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px}
+.rrow{display:grid;grid-template-columns:104px 1fr 32px;gap:10px;align-items:center;font-size:.9rem}
+.track{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.track>i{display:block;height:100%;background:var(--accent)}
+.num{font-variant-numeric:tabular-nums;text-align:right;color:var(--muted)}
+ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.course{display:grid;gap:10px;padding-block:18px;border-top:1px solid var(--line)}
+.course:first-of-type{border-top:0;padding-top:0}
+.chead{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.pct{font-family:var(--display);font-weight:700;font-size:1.2rem;font-variant-numeric:tabular-nums;color:var(--accent);white-space:nowrap}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.9rem}
+dt{color:var(--muted)}
+dd{margin:0}
+.note{background:var(--ochre-soft);border-radius:10px;padding:12px 14px;font-size:.92rem}
+.note b{color:var(--ochre)}
+.todo{list-style:none;padding:0;gap:0}
+.todo li{border-top:1px solid var(--line)}
+.todo li:first-child{border-top:0}
+.todo label{display:grid;grid-template-columns:24px 1fr;gap:12px;padding-block:12px;cursor:pointer;align-items:start}
+.todo input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--accent)}
+.todo input:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.todo input:checked + span{color:var(--muted);text-decoration:line-through}
+.when{display:block;font-size:.78rem;font-weight:600;color:var(--accent);letter-spacing:.03em;text-decoration:none}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header style="display:grid;gap:12px">
+  <p class="eyebrow">University of Pretoria, first year 2028</p>
+  <h1>Carmen, here is what your answers say</h1>
+  <p>You did the questionnaire on 9 December. This page explains your results, sets out the courses that fit with what each one needs, and lists what to do next. Your answers point clearly one way, and it is the way you were already leaning.</p>
+</header>
+
+<section>
+  <h2>Your interest profile</h2>
+  <div class="card">
+    <div class="rrow"><span>Hands-on</span><div class="track"><i style="width:100%"></i></div><span class="num">100</span></div>
+    <div class="rrow"><span>Investigating</span><div class="track"><i style="width:90%"></i></div><span class="num">90</span></div>
+    <div class="rrow"><span>Organising</span><div class="track"><i style="width:85%"></i></div><span class="num">85</span></div>
+    <div class="rrow"><span>Creative</span><div class="track"><i style="width:55%"></i></div><span class="num">55</span></div>
+    <div class="rrow"><span>Leading</span><div class="track"><i style="width:50%"></i></div><span class="num">50</span></div>
+    <div class="rrow"><span>Helping</span><div class="track"><i style="width:35%"></i></div><span class="num">35</span></div>
+    <p class="muted small">Scores out of 100, from the 30 activities you rated.</p>
+  </div>
+  <p><b>You are a hands-on scientist.</b> You gave every hands-on activity the top score:</p>
+  <ul>
+    <li>working outdoors in any weather;</li>
+    <li>building and fixing things;</li>
+    <li>using instruments to measure things;</li>
+    <li>field trips;</li>
+    <li>reading a geological map.</li>
+  </ul>
+  <p>You also gave top marks to studying rocks and fossils, doing science practicals and solving Maths and Physical Sciences problems. That mix of outdoors, measuring and working things out is what geology is.</p>
+  <p><b>You are careful and organised too.</b> Keeping accurate records, working in spreadsheets and checking work for mistakes all got a 5. Geologists spend a lot of their time on exactly that: logging core, building data sets and writing reports.</p>
+  <p><b>Helping people one-to-one is not what drives you.</b> Listening to people's stories, helping with personal problems and care work got your lowest ratings. That is why the health courses score lower for you, even though you are comfortable with them.</p>
+  <p><b>How you like to work:</b></p>
+  <ul>
+    <li>You would happily spend weeks at a remote mine or exploration camp.</li>
+    <li>You would enjoy research: collecting data and writing reports.</li>
+    <li>You enjoy Life Sciences, and you enjoy Maths and Physical Sciences too.</li>
+    <li>You want a good salary <i>and</i> family time. In geology those can pull apart: remote mine postings pay the most, while consulting and engineering geology usually keep more regular hours.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>The courses that fit</h2>
+  <p class="muted">The percentage is how well the course matched your answers. Your top three are far ahead of the rest. Entry numbers are UP's rules for 2027 entry. The 2028 rules come out early next year.</p>
+
+  <div class="card">
+    <div class="course">
+      <div class="chead"><h3>Environmental and Engineering Geology</h3><span class="pct">92%</span></div>
+      <p>Geology for building things safely: dams, tunnels, roads, mine slopes, foundations and groundwater. You work with engineers, often for consulting firms, and get a mix of fieldwork and office work.</p>
+      <dl>
+        <dt>You need</dt><dd>English, Maths and Physical Sciences 60%, APS 34</dd>
+        <dt>The degree</dt><dd>BSc Environmental and Engineering Geology</dd>
+        <dt>How long</dt><dd>3 years, then honours (1 year), which employers expect</dd>
+        <dt>Good to know</dt><dd>It has more Maths (Calculus) and more chemistry than plain Geology. In third year you study rock and soil mechanics, slope stability and how to investigate a building site.</dd>
+      </dl>
+    </div>
+
+    <div class="course">
+      <div class="chead"><h3>Geology</h3><span class="pct">90%</span></div>
+      <p>The broad degree: how rocks, minerals and ore bodies form, and how to find them. This is the main route into mining houses, exploration and the Council for Geoscience. Field mapping starts in second year.</p>
+      <dl>
+        <dt>You need</dt><dd>English, Maths and Physical Sciences 60%, APS 34</dd>
+        <dt>The degree</dt><dd>BSc Geology</dd>
+        <dt>How long</dt><dd>3 years, then honours (1 year). For professional registration as a natural scientist you need honours plus 3 years' work.</dd>
+        <dt>Good to know</dt><dd>It has more electives than the engineering version, including economic geology and hydrogeology. Both degrees need the same marks, so the choice is about the kind of work you want, not about getting in.</dd>
+      </dl>
+    </div>
+
+    <div class="course">
+      <div class="chead"><h3>Environmental Science</h3><span class="pct">87%</span></div>
+      <p>Studies the environment and the people in it: pollution, climate change, water, biodiversity and the impact of mining and farming. Graduates work in environmental consulting and auditing, for government departments, and for bodies such as SANBI and the CSIR.</p>
+      <dl>
+        <dt>You need</dt><dd>English, Maths and Physical Sciences 60%, APS 34</dd>
+        <dt>The degree</dt><dd>BSc Geography, option Geography and Environmental Science</dd>
+        <dt>Good to know</dt><dd>It builds on the Geography you already take at school. It is broader and less technical than geology, and it is a good second choice that keeps you close to the same kind of work.</dd>
+      </dl>
+    </div>
+
+    <div class="course">
+      <div class="chead"><h3>Medicine</h3><span class="pct">70%</span></div>
+      <p>The best fit outside earth science. You are comfortable with blood, you like Life Sciences and you are willing to study long. It scored lower mainly because caring for people one-to-one is not what you enjoy most.</p>
+      <dl>
+        <dt>You need</dt><dd>English 60%, Maths 70%, Physical Sciences 60%, APS 35. In practice, much higher.</dd>
+        <dt>Places</dt><dd>About 66 open places for learners from schools like yours</dd>
+        <dt>How long</dt><dd>6 years, then 2 years internship and 1 year community service</dd>
+      </dl>
+    </div>
+  </div>
+
+  <p class="muted small">Next on your list: Dietetics (69%) and Physiotherapy (68%).</p>
+</section>
+
+<section>
+  <h2>Paying for it</h2>
+  <div class="note"><b>Geology has the best bursaries of any of the courses we looked at.</b> Mining bursaries usually pay for tuition, residence, books and an allowance, and include holiday work. In return you work for the company for a year for each year it funds you, which often means a job is waiting when you finish.</div>
+  <p>You apply in matric, using your final Grade 11 marks. The dates below are from this year's round, so check each company's own page closer to the time.</p>
+  <div class="card">
+    <dl>
+      <dt>End April</dt><dd>Allan Gray Orbis Fellowship (any course; also selects on an entrepreneurial streak)</dd>
+      <dt>End July</dt><dd>Valterra Platinum (was Anglo American Platinum)</dd>
+      <dt>End August</dt><dd>Implats (funds geology up to honours)</dd>
+      <dt>Early October</dt><dd>Harmony Gold</dd>
+      <dt>Early November</dt><dd>Sibanye-Stillwater (date not confirmed)</dd>
+      <dt>Late November</dt><dd>Council for Geoscience (date not confirmed)</dd>
+      <dt>Automatic</dt><dd>UP's first-year merit award, based on your final matric average. You don't apply for it.</dd>
+    </dl>
+  </div>
+  <p class="muted small">They want Maths and Physical Sciences at about 60–70% or more, so keep Physical Sciences strong in matric.</p>
+</section>
+
+<section>
+  <h2>What to do next</h2>
+  <div class="card">
+    <ul class="todo">
+      <li><label><input type="checkbox" id="t1"><span><span class="when">December and January holidays</span>Spend a day with a geologist: one at a mine, and one at an engineering or environmental consulting firm if you can. Ask what a normal week looks like and how much time they spend away from home.</span></label></li>
+      <li><label><input type="checkbox" id="t2"><span><span class="when">Early 2027</span>Look at the first- and second-year modules of the two geology degrees on UP's website, and decide which one pulls you more.</span></label></li>
+      <li><label><input type="checkbox" id="t3"><span><span class="when">By March 2027</span>Choose your first and second choice. One geology degree first and Environmental Science second keeps you on the same path.</span></label></li>
+      <li><label><input type="checkbox" id="t4"><span><span class="when">About 1 April 2027</span>Apply to UP in the first week it opens. Applications probably close 30 June.</span></label></li>
+      <li><label><input type="checkbox" id="t5"><span><span class="when">From April 2027</span>Apply for the bursaries above as each one opens. Keep a list of what you sent and when.</span></label></li>
+      <li><label><input type="checkbox" id="t6"><span><span class="when">Matric year</span>Keep your marks up, especially Physical Sciences. Your UP place and your bursaries depend on your final marks holding up.</span></label></li>
+    </ul>
+  </div>
+  <p class="muted small">Ticks are saved on this phone only.</p>
+</section>
+
+</div>
+<script>
+(function(){
+  var KEY = "carmen-todo";
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+  document.querySelectorAll(".todo input").forEach(function(box){
+    box.checked = !!state[box.id];
+    box.addEventListener("change", function(){
+      state[box.id] = box.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    });
+  });
+})();
+</script>
+</body>
+</html>
